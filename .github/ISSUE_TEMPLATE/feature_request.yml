@@ -1,0 +1,11 @@
+name: Feature request
+description: An extension, tool or variant the image should include.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What you need and why
+      description: Which Laravel/PHP workflow needs it, and whether a build argument (EXTRA_PHP_EXTENSIONS, EXTRA_APT_PACKAGES) already covers it.
+    validations:
+      required: true
