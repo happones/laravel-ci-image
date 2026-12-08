@@ -442,7 +442,7 @@ docker buildx imagetools inspect happones/laravel-ci:8.4 --format '{{ json .Prov
 
 ```mermaid
 flowchart LR
-  A[push / pull request] --> L[Lint<br/>hadolint · shellcheck · actionlint]
+  A[push / pull request] --> L[Lint<br/>hadolint · docker build --check<br/>shellcheck · actionlint]
   L --> B[Build 3 PHP × 2 variants<br/>on amd64 and arm64 runners]
   B --> T[Smoke test<br/>+ Laravel app on SQLite, MySQL, PostgreSQL]
   T --> S[Vulnerability scan]
