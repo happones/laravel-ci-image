@@ -30,6 +30,8 @@ test: build smoke integration
 
 lint:
 	docker run --rm -i -v "$(CURDIR)/.hadolint.yaml:/.config/hadolint.yaml:ro" hadolint/hadolint:latest < Dockerfile
+	docker buildx build --check --target base .
+	docker buildx build --check --target browser .
 	docker run --rm -v "$(CURDIR):/mnt" -w /mnt koalaman/shellcheck:stable tests/*.sh
 	docker run --rm -v "$(CURDIR):/repo" -w /repo rhysd/actionlint:1.7.7 -color
 

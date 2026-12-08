@@ -12,7 +12,7 @@ make build PHP_VERSION=8.4 TARGET=browser
 make smoke PHP_VERSION=8.4            # what every image must provide
 make integration PHP_VERSION=8.4      # a Laravel app on SQLite, MySQL and PostgreSQL
 make test PHP_VERSION=8.4             # all of the above
-make lint                             # hadolint, shellcheck, actionlint (in Docker)
+make lint                             # hadolint, docker build --check, shellcheck, actionlint
 ```
 
 ## Rules

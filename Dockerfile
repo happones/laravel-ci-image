@@ -1,4 +1,5 @@
 # syntax=docker/dockerfile:1
+# check=error=true
 
 # ------------------------------------------------------------------------------
 # laravel-ci — a CI/CD image for Laravel and PHP projects.
