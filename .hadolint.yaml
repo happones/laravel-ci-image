@@ -1,0 +1,7 @@
+# The image is a CI image: jobs run as root (CI caches, apt in a job, mounted
+# workspaces), and the apt packages track Debian's security updates through the
+# weekly rebuild instead of pinned versions.
+ignored:
+  - DL3002 # last USER is root
+  - DL3008 # apt-get install without pinned versions
+failure-threshold: warning

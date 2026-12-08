@@ -1,0 +1,26 @@
+name: Bug report
+description: Something in the image does not work as documented.
+labels: [bug]
+body:
+  - type: input
+    id: tag
+    attributes:
+      label: Image tag
+      description: The exact tag (and digest if you have it).
+      placeholder: happones/laravel-ci:8.4-1.0.0
+    validations:
+      required: true
+  - type: dropdown
+    id: ci
+    attributes:
+      label: CI/CD platform
+      options: [GitHub Actions, GitLab CI, Bitbucket Pipelines, CircleCI, Azure Pipelines, Jenkins, Local Docker, Other]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The command, what you expected and what you got (log excerpt).
+    validations:
+      required: true

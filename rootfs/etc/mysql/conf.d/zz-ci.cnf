@@ -1,0 +1,5 @@
+# laravel-ci: CI databases (MySQL/MariaDB services) use self-signed
+# certificates. Newer MariaDB clients verify the server certificate by default
+# and would refuse them, so verification is off for the client tools.
+[client-mariadb]
+disable-ssl-verify-server-cert
