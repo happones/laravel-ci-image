@@ -2,7 +2,7 @@
 # `docker buildx bake php84` / `docker buildx bake php84-browser`.
 
 variable "IMAGE" {
-  default = "happones/laravel-ci"
+  default = "happones/laravel-ci-image"
 }
 
 variable "NODE_VERSION" {

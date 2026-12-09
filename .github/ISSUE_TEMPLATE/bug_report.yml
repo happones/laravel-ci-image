@@ -7,7 +7,7 @@ body:
     attributes:
       label: Image tag
       description: The exact tag (and digest if you have it).
-      placeholder: happones/laravel-ci:8.4-1.0.0
+      placeholder: happones/laravel-ci-image:8.4-1.0.0
     validations:
       required: true
   - type: dropdown
