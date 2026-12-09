@@ -10,8 +10,8 @@ PHP 8.3 · 8.4 · 8.5 — Composer — Node.js 24 (npm, pnpm, yarn) — MySQL, P
 
 [![Build](https://github.com/happones/laravel-ci-image/actions/workflows/build.yml/badge.svg)](https://github.com/happones/laravel-ci-image/actions/workflows/build.yml)
 [![Release](https://img.shields.io/github/v/release/happones/laravel-ci-image?sort=semver)](https://github.com/happones/laravel-ci-image/releases)
-[![Docker Pulls](https://img.shields.io/docker/pulls/happones/laravel-ci?logo=docker&logoColor=white)](https://hub.docker.com/r/happones/laravel-ci)
-[![Image size](https://img.shields.io/docker/image-size/happones/laravel-ci/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/happones/laravel-ci/tags)
+[![Docker Pulls](https://img.shields.io/docker/pulls/happones/laravel-ci-image?logo=docker&logoColor=white)](https://hub.docker.com/r/happones/laravel-ci-image)
+[![Image size](https://img.shields.io/docker/image-size/happones/laravel-ci-image/latest?logo=docker&logoColor=white)](https://hub.docker.com/r/happones/laravel-ci-image/tags)
 <br>
 [![PHP](https://img.shields.io/badge/PHP-8.3%20%7C%208.4%20%7C%208.5-777BB4?logo=php&logoColor=white)](#tags)
 [![Node.js](https://img.shields.io/badge/Node.js-24%20LTS-5FA04E?logo=nodedotjs&logoColor=white)](#whats-inside)
@@ -64,7 +64,7 @@ a shared runner, and it happens again in every job.
 ## Quick start
 
 ```bash
-docker run --rm -it -v "$PWD:/app" -w /app happones/laravel-ci:8.4 bash
+docker run --rm -it -v "$PWD:/app" -w /app happones/laravel-ci-image:8.4 bash
 ```
 
 ```bash
@@ -75,7 +75,7 @@ npm ci && npm run build
 ## Tags
 
 Images are published to Docker Hub as
-[`happones/laravel-ci`](https://hub.docker.com/r/happones/laravel-ci), for
+[`happones/laravel-ci-image`](https://hub.docker.com/r/happones/laravel-ci-image), for
 `linux/amd64` and `linux/arm64`.
 
 | Tag | PHP | Variant | Kind |
@@ -93,7 +93,7 @@ Images are published to Docker Hub as
   to the weekly rebuild, so they always carry the latest PHP patch release and
   security fixes. Use them when you want to stay current.
 - **Release tags** (`8.4-1.0.0`) never move. Use them, or pin the digest
-  (`happones/laravel-ci:8.4@sha256:…`), when you need reproducible builds.
+  (`happones/laravel-ci-image:8.4@sha256:…`), when you need reproducible builds.
 - **Variants**: `base` covers almost every pipeline; `browser` adds Chromium for
   Laravel Dusk, Pest browser tests and Playwright (about 0.8 GB more, uncompressed).
 
@@ -131,7 +131,7 @@ UTC, errors to stderr. Each one can be changed per job with an
 jobs:
   tests:
     runs-on: ubuntu-latest
-    container: happones/laravel-ci:8.4
+    container: happones/laravel-ci-image:8.4
     services:
       mysql:
         image: mysql:8.4
@@ -154,7 +154,7 @@ jobs:
 
 ```yaml
 tests:
-  image: happones/laravel-ci:8.4
+  image: happones/laravel-ci-image:8.4
   services:
     - name: mysql:8.4
       alias: mysql
@@ -178,7 +178,7 @@ tests:
 ### Bitbucket Pipelines
 
 ```yaml
-image: happones/laravel-ci:8.4
+image: happones/laravel-ci-image:8.4
 
 definitions:
   caches:
@@ -209,7 +209,7 @@ version: 2.1
 jobs:
   tests:
     docker:
-      - image: happones/laravel-ci:8.4
+      - image: happones/laravel-ci-image:8.4
       - image: mysql:8.4
         environment:
           MYSQL_ROOT_PASSWORD: password
@@ -235,7 +235,7 @@ workflows:
 pool:
   vmImage: ubuntu-latest
 
-container: happones/laravel-ci:8.4
+container: happones/laravel-ci-image:8.4
 
 services:
   mysql: mysql
@@ -264,7 +264,7 @@ steps:
 
 ```groovy
 pipeline {
-  agent { docker { image 'happones/laravel-ci:8.4' } }
+  agent { docker { image 'happones/laravel-ci-image:8.4' } }
   stages {
     stage('Install') { steps { sh 'composer install --no-progress --prefer-dist && npm ci' } }
     stage('Build')   { steps { sh 'npm run build' } }
@@ -278,7 +278,7 @@ pipeline {
 ```yaml
 steps:
   tests:
-    image: happones/laravel-ci:8.4
+    image: happones/laravel-ci-image:8.4
     environment:
       DB_CONNECTION: sqlite
       DB_DATABASE: ":memory:"
@@ -426,7 +426,7 @@ Every published image is signed keylessly with [Sigstore](https://www.sigstore.d
 from this repository's workflow:
 
 ```bash
-cosign verify happones/laravel-ci:8.4 \
+cosign verify happones/laravel-ci-image:8.4 \
   --certificate-identity-regexp '^https://github.com/happones/laravel-ci-image/\.github/workflows/build\.yml@refs/(heads/main|tags/v.+)$' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
@@ -434,8 +434,8 @@ cosign verify happones/laravel-ci:8.4 \
 Its software bill of materials (SPDX) and build provenance (SLSA) are attached:
 
 ```bash
-docker buildx imagetools inspect happones/laravel-ci:8.4 --format '{{ json .SBOM }}'
-docker buildx imagetools inspect happones/laravel-ci:8.4 --format '{{ json .Provenance }}'
+docker buildx imagetools inspect happones/laravel-ci-image:8.4 --format '{{ json .SBOM }}'
+docker buildx imagetools inspect happones/laravel-ci-image:8.4 --format '{{ json .Provenance }}'
 ```
 
 ## How it is built and released
@@ -460,7 +460,7 @@ flowchart LR
 Publishing needs two repository secrets, `DOCKERHUB_USERNAME` and
 `DOCKERHUB_TOKEN` (a Docker Hub access token with read, write and delete
 scope), and optionally the variable `DOCKERHUB_IMAGE` (default
-`happones/laravel-ci`).
+`happones/laravel-ci-image`).
 
 ## Contributing
 

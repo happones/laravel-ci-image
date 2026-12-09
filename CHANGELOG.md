@@ -6,6 +6,20 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-08
+
+### Fixed
+
+- The README (English and Spanish), its badges and examples, the bake file and
+  the issue template name the published image, `happones/laravel-ci-image`
+  (they said `happones/laravel-ci`). The images are the same as 1.0.0.
+- GitHub Actions pinned to the commit of their release tag (Dependabot).
+
+### Added
+
+- Docker's own Dockerfile linter (`docker buildx build --check`) in CI and
+  `make lint`, with `check=error=true`.
+
 ## [1.0.0] - 2026-12-08
 
 ### Added
@@ -22,5 +36,6 @@ All notable changes to this project are documented here. The format follows
   with a real Laravel application, signed with Sigstore, with SBOM and
   provenance attestations; weekly rebuilds.
 
-[Unreleased]: https://github.com/happones/laravel-ci-image/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/happones/laravel-ci-image/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/happones/laravel-ci-image/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/happones/laravel-ci-image/releases/tag/v1.0.0

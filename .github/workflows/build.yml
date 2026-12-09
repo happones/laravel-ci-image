@@ -21,7 +21,7 @@ concurrency:
 
 env:
   # Override with the repository variable DOCKERHUB_IMAGE.
-  IMAGE: ${{ vars.DOCKERHUB_IMAGE || 'happones/laravel-ci' }}
+  IMAGE: ${{ vars.DOCKERHUB_IMAGE || 'happones/laravel-ci-image' }}
   # The PHP version `latest` and `browser` point to.
   LATEST_PHP: "8.5"
   NODE_VERSION: "24"
