@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-08
+
+### Added
+
+- README in Simplified Chinese, Brazilian Portuguese, German, Japanese and French,
+  with a seven-language switcher at the top of every README.
+
 ## [1.0.1] - 2026-12-08
 
 ### Fixed
@@ -36,6 +43,7 @@ All notable changes to this project are documented here. The format follows
   with a real Laravel application, signed with Sigstore, with SBOM and
   provenance attestations; weekly rebuilds.
 
-[Unreleased]: https://github.com/happones/laravel-ci-image/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/happones/laravel-ci-image/compare/v1.0.2...HEAD
+[1.0.2]: https://github.com/happones/laravel-ci-image/compare/v1.0.1...v1.0.2
 [1.0.1]: https://github.com/happones/laravel-ci-image/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/happones/laravel-ci-image/releases/tag/v1.0.0
