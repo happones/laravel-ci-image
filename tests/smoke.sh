@@ -44,6 +44,9 @@ done
 for tool in git curl jq unzip zip rsync ssh xz gpg; do
   if command -v "${tool}" >/dev/null; then pass "${tool}"; else fail "${tool} missing"; fi
 done
+check rsvg-convert rsvg-convert --version
+svg='<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><rect width="8" height="8"/></svg>'
+expect "rsvg-convert renders an SVG to PNG" "$(rsvg-convert <<<"${svg}" | php -r 'echo getimagesizefromstring(stream_get_contents(STDIN))["mime"] ?? "";')" "image/png"
 
 echo "Database clients"
 check mysql mysql --version

@@ -105,7 +105,7 @@ npm ci && npm run build
 | MySQL/MariaDB クライアント（`mysql`、`mysqldump`） | ✅ | ✅ |
 | PostgreSQL 17 クライアント（`psql`、`pg_dump`） | ✅ | ✅ |
 | SQLite 3 | ✅ | ✅ |
-| git、curl、jq、rsync、openssh-client、zip、unzip、xz、gnupg | ✅ | ✅ |
+| git、curl、jq、rsync、openssh-client、zip、unzip、xz、gnupg、librsvg2-bin（`rsvg-convert`） | ✅ | ✅ |
 | Chromium と ChromeDriver（同一バージョン） | | ✅ |
 | Playwright のシステムライブラリ、フォント（Liberation、Noto 絵文字）、Xvfb | | ✅ |
 

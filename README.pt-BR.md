@@ -107,7 +107,7 @@ As imagens são publicadas no Docker Hub como
 | Cliente MySQL/MariaDB (`mysql`, `mysqldump`) | ✅ | ✅ |
 | Cliente PostgreSQL 17 (`psql`, `pg_dump`) | ✅ | ✅ |
 | SQLite 3 | ✅ | ✅ |
-| git, curl, jq, rsync, openssh-client, zip, unzip, xz, gnupg | ✅ | ✅ |
+| git, curl, jq, rsync, openssh-client, zip, unzip, xz, gnupg, librsvg2-bin (`rsvg-convert`) | ✅ | ✅ |
 | Chromium e ChromeDriver (mesma versão) | | ✅ |
 | Bibliotecas de sistema do Playwright, fontes (Liberation, Noto emoji), Xvfb | | ✅ |
 

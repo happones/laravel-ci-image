@@ -56,7 +56,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
 # hadolint ignore=DL3008
 RUN apt-get update \
  && apt-get install -y --no-install-recommends \
-      ca-certificates curl git gnupg jq openssh-client procps rsync tzdata \
+      ca-certificates curl git gnupg jq librsvg2-bin openssh-client procps rsync tzdata \
       unzip xz-utils zip \
       default-mysql-client postgresql-client sqlite3 \
       ${EXTRA_APT_PACKAGES} \

@@ -101,7 +101,7 @@ npm ci && npm run build
 | MySQL/MariaDB 客户端（`mysql`、`mysqldump`） | ✅ | ✅ |
 | PostgreSQL 17 客户端（`psql`、`pg_dump`） | ✅ | ✅ |
 | SQLite 3 | ✅ | ✅ |
-| git、curl、jq、rsync、openssh-client、zip、unzip、xz、gnupg | ✅ | ✅ |
+| git、curl、jq、rsync、openssh-client、zip、unzip、xz、gnupg、librsvg2-bin（`rsvg-convert`） | ✅ | ✅ |
 | Chromium 和 ChromeDriver（同一版本） | | ✅ |
 | Playwright 系统库、字体（Liberation、Noto emoji）、Xvfb | | ✅ |
 
